@@ -5,5 +5,5 @@ Basic structured data types:
 |create   |create   |create   |create   |
 |push   |enqueue   |hasNext()   | add()  |
 |pop   |dequeue   |.next()   |size()   |
-|isEmpty   |isEmpty   |   |   |
+|isEmpty   |isEmpty   |   |.iterator()   |
 |size   |size   |   |   |
