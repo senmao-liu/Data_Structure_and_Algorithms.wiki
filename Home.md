@@ -1,4 +1,5 @@
 Basic structured data types:
+
 |stack   | queue  | iterator  | bag  |
 |---|---|---|---|
 |create   |create   |create   |create   |
