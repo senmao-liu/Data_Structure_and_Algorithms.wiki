@@ -35,6 +35,7 @@ Recursion vs no recursion
 Mergesort use case:
 * Java sort for objects.
 * Perl, C++ stable sort, Python stable sort, Firefox JavaScript, ...
+
 Quicksort use case:
 * Java sort for primitive types.
 * C qsort, Unix, Visual C++, Python, Matlab, Chrome JavaScript, ...
