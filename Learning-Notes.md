@@ -27,3 +27,14 @@ In iteration `i`, uniformly pick integer `r` between `0` and `i`, then swap `a[i
 The total possibility is $n!$, while the random state we could generate is also $n!$ - note that each time we have random state $r$ $(r=1, 2, ..., n)$. So the number of random states matches. Secondly, for any given two different sets of random keys $(s_1, s_2, ..., s_n)$ and $(t_1, t_2, ..., t_n)$, suppose $s_j \ne t_j$ is the last different pair, then the $j$-th element would be different, if this cell is swapped to another place (since the rest of keys are the same for the two sets), then that place would be different.
 
 This algorithm is the same as: randomly pick an integer $i$ between $1$ and $n$, then let the first card to be the $i$-th card. Then randomly generate an integer $j$ between $1$ and $n-1$, let the second card to be the $j$-th card from the remaining. Repeat this until all cards have been draw.
+
+## Merge Sort
+Recursion vs no recursion
+
+## Quick Sort
+Mergesort use case:
+* Java sort for objects.
+* Perl, C++ stable sort, Python stable sort, Firefox JavaScript, ...
+Quicksort use case:
+* Java sort for primitive types.
+* C qsort, Unix, Visual C++, Python, Matlab, Chrome JavaScript, ...
