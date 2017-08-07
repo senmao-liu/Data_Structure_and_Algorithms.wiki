@@ -1,4 +1,4 @@
-Basic structured data types:
+## Basic structured data types:
 
 |stack   | queue  | iterator  | bag  |
 |---|---|---|---|
@@ -8,7 +8,7 @@ Basic structured data types:
 |isEmpty   |isEmpty   |   |.iterator()   |
 |size   |size   |   |   |
 
-## stack
+## Stack
 implementation: linked list, resizing arrays
 
 stack applications:
@@ -76,6 +76,7 @@ k = 19, mean: 4998.61, var: 1191109.57, ratio: 14.29%
 
 5. How many times we need for this operation? For a length $N$ array ($N = 2^k \times 10$), this operation will be done $k$ layers (this is the ideal case, but since we get better partition key, the actual implementation of sort is even closer to the ideal case then before), each layer ($i$-th layer, $i=1, ...$) we have to make $2^(i-1)$ operations, the total number is $2^k-1$, which is $N/10-1$. Therefore this is affordable, given that for any subarray with length no more than 10, we will use insertion sort.
 
+## Sorting use cases
 Mergesort use case:
 * Java sort for objects.
 * Perl, C++ stable sort, Python stable sort, Firefox JavaScript, ...
