@@ -55,7 +55,7 @@ for i, k in enumerate(K):
     print("k = %2d, mean: %7.2f, var: %10.2f, ratio: %5.2f%%" %
           (k, np.mean(sample), np.var(sample), ratio[i]*100))
 ```
-   Here is the result:
+\ \ \ \    Here is the result:
 ```python
 k =  1, mean: 4993.96, var: 8312260.79, ratio: 99.75%
 k =  3, mean: 5041.19, var: 4995541.68, ratio: 59.95%
