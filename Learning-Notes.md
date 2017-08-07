@@ -48,7 +48,8 @@ ratio = np.full((len(K),), None, dtype=float)
 theoretical_variance = (N*N-1)/12
 
 for i, k in enumerate(K):
-    sample = [np.median(np.random.choice(vec, size=k, replace=False)) for i in np.arange(M)]
+    sample = [np.median(np.random.choice(vec, size=k, replace=False))
+              for i in np.arange(M)]
     sample = np.array(sample)
     ratio[i] = np.var(sample)/theoretical_variance
     print("k = %2d, mean: %7.2f, var: %10.2f, ratio: %5.2f%%" %
