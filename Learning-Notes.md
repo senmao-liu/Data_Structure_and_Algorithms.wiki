@@ -85,3 +85,10 @@ Mergesort use case:
 Quicksort use case:
 * Java sort for primitive types.
 * C qsort, Unix, Visual C++, Python, Matlab, Chrome JavaScript, ...
+
+## Merge Sort and Quick Sort - Summary
+1. Merge sort is based on a fact that "merge two sorted array is linear time", then we do this merge $log(n)$ layers (not $log(n)$ times), this is why its complexity is $nlog(n)$.
+2. Quick sort is based on a fact that "bi-partition an array given a partition value is linear time", then we do this bi-partition $log(n)$ layers (again, not $log(n)$ times), this is why its complexity is also $nlog(n)$.
+3. Therefore quick sort should be named "bi-partition sort".
+4. Merge sort merges two arrays by location, therefore we could achieve exactly $nlog(n)$ as complexity. As a comparison, quick sort (bi-partition sort) bi-partitions an array by a specific value, and this value can not be guaranteed to be the median, therefore its complexity is by-expectation $nlog(n)$, and selecting a middle value is extremely import - the original version of the algorithm suggests a shuffling before the sorts, and the improved version of the algorithm suggests a quick-sampling (e.g., middle number of 3 middle numbers) to better approximate the median.
+5. Both merge sort (we can call it bi-merge sort) and quick sort (bi-partition sort) can be extend to high-order cases. For merge sort, we can merge $K$ ($K \ge 2$) arrays (we can prove that it is still linear time). For quick sort, we can use a quick sampling to find the $K$-partition values (quantiles), then $K$-partition an array (needs extra storage spaces).
