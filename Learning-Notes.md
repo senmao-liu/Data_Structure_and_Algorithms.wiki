@@ -99,16 +99,19 @@ Function call is actually a stack structure, recursion, therefore, is a way of c
 
 Take Fibonacci calculation as example, recursion code:
 ```python
-def
-Fibonacci = []
-F = Fibonacci
-
+def F_c(n):
+    if n >= 2:
+        return F_c(n-1) + F_c(n-2)
+    else:
+        return 1
+```
+We could see that the actual function call stack would read the number `n`, if it is greater than 2, then insert `n-1` and `n-2` to the stack. The calculation is finished when the stack is empty. Here is the stack version:
+```python
+F = []
 n = 10
-
 F.append(n)
 
 F_c = []
-
 while F:
     a = F.pop()
     print(a)
