@@ -96,3 +96,27 @@ Quicksort use case:
 
 ## On recursion and non-recursion
 Function call is actually a stack structure, recursion, therefore, is a way of calling functions using stack. Therefore, for any recursion algorithm, we could implement a non-recursion version using stack control.
+
+Take Fibonacci calculation as example, recursion code:
+```python
+def
+Fibonacci = []
+F = Fibonacci
+
+n = 10
+
+F.append(n)
+
+F_c = []
+
+while F:
+    a = F.pop()
+    print(a)
+    print(type(a))
+    if a >= 2:
+        F.append(a-1)
+        F.append(a-2)
+    else:
+        F_c.append(1)
+print(sum(F_c))
+```
