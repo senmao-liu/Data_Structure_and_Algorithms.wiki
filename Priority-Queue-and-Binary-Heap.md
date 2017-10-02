@@ -2,14 +2,14 @@
 For a data stream (there comes new data point randomly) with random data extraction, and for every extraction, we only extract the largest value. We need an algorithm to achieve efficient insertion and efficient extraction.
 
 API:
-* `isEmpty()`
+* `is_empty()`
 * `insert(x)`
-* `extractMax()`
-* `showMax()`
+* `extract_max()`
+* `show_max()`
 * `length()`
 
 ## Implementation of Binary Heap
-Binary heap is the most popular way to implement the priority queue, it has `logN` time for both insertion and extraction, where `N` is the length of the current data.
+Binary heap is the most popular way to implement the priority queue, it has `log(N)` time for both insertion and extraction, where `N` is the length of the current data.
 
 ## Plan of simulation
 1. An array of data (all random numbers, version 1: no tie, version 2: with tie)
