@@ -13,4 +13,4 @@ Binary heap is the most popular way to implement the priority queue, it has `log
 
 ## Plan of simulation
 1. An array of data (all random numbers, version 1: no tie, version 2: with tie)
-2. An array of actions (`1` stands for coming of new data point, `-1` stands for leaving of one point, `0` stands for checking of maximum)
+2. An array of events (`1` stands for coming of new data point, `-1` stands for leaving of one point, `0` stands for checking of maximum)
