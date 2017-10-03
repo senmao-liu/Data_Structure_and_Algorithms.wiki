@@ -1,5 +1,5 @@
 ## Business Requirement for Priority Queue
-Priority queue is a data stream with **random-in** (there comes a new data point in random time with random value) and max-out (there comes a data extraction in random time with the largest value extracted each time). We need an algorithm to achieve efficient insertion and efficient extraction.
+Priority queue is a data stream with **random-in** (there comes a new data point in random time with random value) and **max-out** (there comes a data extraction in random time with the largest value extracted each time). We need an algorithm to achieve efficient insertion and efficient extraction.
 
 API:
 * `is_empty()`
