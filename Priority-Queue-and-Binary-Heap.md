@@ -1,5 +1,5 @@
 ## Business Requirement for Priority Queue
-For a data stream (there comes new data point randomly) with random data extraction, and for every extraction, we only extract the largest value. We need an algorithm to achieve efficient insertion and efficient extraction.
+Priority queue is a data stream with **random-in** (there comes a new data point in random time with random value) and max-out (there comes a data extraction in random time with the largest value extracted each time). We need an algorithm to achieve efficient insertion and efficient extraction.
 
 API:
 * `is_empty()`
@@ -8,7 +8,7 @@ API:
 * `show_max()`
 * `length()`
 
-## Implementation of Binary Heap
+## Implementation of Priority Queue
 Binary heap is the most popular way to implement the priority queue, it has `log(N)` time for both insertion and extraction, where `N` is the length of the current data.
 
 ## Plan of Implementation
