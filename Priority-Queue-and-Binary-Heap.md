@@ -18,7 +18,7 @@ Binary heap is the most popular way to implement the priority queue, it has `log
 11. For insertion, it is equivalent to when a point becomes larger in the heap. Exchange this point with its manager, if it is still greater than its manager (whom used to be its skip-level manager) after promotion, do the exchange agin. We repeat this until it is in correct place - either its manager is larger than it, or it becomes the CEO.
 11. For extraction, it is equivalent to when a point becomes smaller in the heap. Then we （择优立储）exchange it with its best team-member. If this point is still lower than one of its team-member after demotion, do that again. We repeat this until it is greater than all its team-members (i.e., becomes a qualifies manager in certain level) or it becomes a basic-level member.
 11. We can see that both promotions and demotions require at most `log(N)` operations, since the depth of the heap is `log(N)`.
-11. So, this is the power of hierarchy. A team of size `N`could be managed effectively in only `log(N)` levels.
+11. So, this is the power of hierarchy - a team of size `N` could be managed effectively in only `log(N)` levels.
 
 ## Plan of Implementation
 1. An array of data (all random numbers, potentially with tie)
