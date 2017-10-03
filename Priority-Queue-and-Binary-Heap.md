@@ -9,10 +9,17 @@ API:
 * `length()`
 
 ## Implementation of Priority Queue
-Binary heap is the most popular way to implement the priority queue, it has `log(N)` time for both insertion and extraction, where `N` is the length of the current data.
+Binary heap is the most popular way to implement the priority queue, it has `log(N)` time for both insertion and extraction, where `N` is the length of the current queue.
+
+## Explanation of Binary Heap
+1. Binary Heap is a binary tree such that the leadership is larger than any of its team-member.
+1. This is the requirement and is the only requirement for binary heap.
+1. Therefore, the only thing we need to do when new data comes and new extraction occurs, is to restore the heap structure.
+11. For insertion, it is equivalent to when a point becomes larger in the heap. Exchange this point with its manager, if it is still greater than its manager (whom used to be its skip-level manager) after promotion, do the exchange agin. We repeat this until it is in correct place - either its manager is larger than it, or it becomes the CEO.
+11. For extraction, it is equivalent to when a point becomes smaller in the heap. Then we （择优立储）exchange it with its best team-member. If this point is still lower than one of its team-member after demotion, do that again. We repeat this until it is greater than all its team-members (i.e., becomes a qualifies manager in certain level) or it becomes a basic-level member.
 
 ## Plan of Implementation
-1. An array of data (all random numbers, version 1: no tie, version 2: with tie)
+1. An array of data (all random numbers, potentially with tie)
 1. An array of events (`1` stands for coming of new data point, `-1` stands for leaving of one point, `0` stands for checking of maximum)
 
 ## Use Heap to Sort an Array
