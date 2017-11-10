@@ -17,4 +17,5 @@
 1. 算法是public的，人类对算法的理解性远强于对代码的理解性。所以代码要质朴。
 
 ##
-1. Python的dict是BST还是hash table?
+1. Python的dict是BST还是hash table? The answer is hash table.
+1. Hash table与binary search tree的区别是：前者的建立是很复杂的,insert操作也不见得简单，但是search几乎是constant time。后者的search time差不多是log(n).
