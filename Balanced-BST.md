@@ -23,16 +23,23 @@ Case-1 Before Balancing             |  Case-1 After Balancing
 :-------------------------:|:-------------------------:
 <img src="https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/case-1_before_balancing.png" alt="Case-1 Before Balancing" width="300" height="250">  |  <img src="https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/case-1_after_balancing.png" alt="Case-1 Before Balancing" width="330" height="250">
 
-1. Suppose that the inserted node is under N20 (could be either under N20.leftChild, N20.rightChild, or N20 itself), and after the insertion, N10 becomes unbalanced (not N30).
+1. Suppose that the inserted node is under N20 (could be either under N20.leftChild, N20.rightChild, or N20 itself), and after the insertion, N10 becomes unbalanced (not N30, not N20).
+1. This assumption is general enough, since `N20` could be empty before insertion.
 
 Before the insertion (leftDepth, rightDepth): ``
 
+1. Before the insertion, `N20.leftDepth` is equal to `N20.rightDepth`, due to that:
+    * `leftDepth > rightDepth+1` or `leftDepth < rightDepth-1`: not true, since it is already unbalanced before insertion.
+    * `leftDepth == rightDepth+1` or `leftDepth == rightDepth-1`: not true, since it will be either unbalanced  or tDepth unchanged after insertion. In actual, it is still balanced and its tDepth is increased by 1.
 1. Before the insertion, `N30.leftDepth` is equal to `N30.rightDepth`, due to that:
-    * `N30.leftDepth >  N30.rightDepth+1`: not true, since `N30` is already unbalanced before insertion.
-    * `N30.leftDepth == N30.rightDepth+1`: not true, since `N30` will be unbalanced after insertion.
-    * `N30.leftDepth == N30.rightDepth`: true
-    * `N30.leftDepth == N30.rightDepth-1`: nor true, since `N30.tDepth` won't change after insertion, and can not make `N10` unbalanced.
-    * `N30.leftDepth < N30.rightDepth-1`: : not true, since it is already unbalanced before insertion.
+    * `leftDepth > rightDepth+1`: not true, since it is already unbalanced before insertion.
+    * `leftDepth == rightDepth+1`: not true, since it will be unbalanced after insertion.
+    * `leftDepth == rightDepth`: true
+    * `leftDepth == rightDepth-1`: nor true, since its tDepth won't change after insertion, and can not make `N10` unbalanced.
+    * `leftDepth < rightDepth-1`: : not true, since it is already unbalanced before insertion.
+1. Before the insertion, `N10.leftDepth` is equal to `N10.rightDepth-1`, due to that:
+    * `leftDepth > rightDepth+1` or `leftDepth < rightDepth-1`: not true, since it is already unbalanced before insertion.
+    * `leftDepth == rightDepth+1` or `leftDepth == rightDepth`: not true, since it is still balanced after rightDepth increased by 1 due to insertion.
 1. Rank checking: `N09+ < N10 < N19 < N20 < N21 < N30 < N40+`
 1. Balanced and tDepth checking:
     * `N09+`, `N19`, `N21`, `N40+`: off-springs unchanged, therefore tDepths unchanged, balancedness unchanged (balanced).
