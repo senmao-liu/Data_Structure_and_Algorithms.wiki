@@ -19,11 +19,9 @@ The typical balanced BST is implemented using 2-3 node tree. The idea is awesome
 ## Case Study, insertion - 1 
 * We can see that the first unbalanced ancestor must not be the parent - the insertion actually insert a leaf.
 
-Solarized dark             |  Solarized Ocean
+Case-1 Before Balancing             |  Vase-1 After Balancing
 :-------------------------:|:-------------------------:
 <img src="https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/case-1_before_balancing.png" alt="Case-1 Before Balancing" width="300" height="250">  |  <img src="https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/case-1_before_balancing.png" alt="Case-1 Before Balancing" width="300" height="250">
-
-<img src="https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/case-1_before_balancing.png" alt="Case-1 Before Balancing" width="300" height="250">
 
 1. Suppose that the inserted node is under N20 (could be either under N20.leftChild, N20.rightChild, or N20 itself), and after the insertion, N10 becomes unbalanced (not N30).
 1. Before the insertion, `N30.leftDepth` is equal to `N30.rightDepth`, due to that:
