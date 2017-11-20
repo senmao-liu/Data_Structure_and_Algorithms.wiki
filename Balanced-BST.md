@@ -66,3 +66,5 @@ Case-1 Before Balancing             |  Case-1 After Balancing
 1. This assumption is general enough, since `N40` could be empty before insertion. And we know that the first unbalanced ancestor must not be the direct parent.
 
 By checking similar things as before, we could find that this is also a valid balancing operation.
+
+Also, we could see that these two cases already cover all possible cases (inserted node is in left subtree of N10 (root node) can be analyzed mirroredly).
