@@ -11,4 +11,7 @@ The typical balanced BST is implemented using 2-3 node tree. The idea is awesome
     * node.leftDepth = T-depth of node.leftChild
     * `node.depth, node.tDepth, node.leftDepth, node.rightDepth`
 1. Balanced: if the difference between node.leftDepth and node.rightDepth is within 1, the node is balanced. If all nodes in a tree are balanced, the tree is balanced.
-    * A balanced tree is also perfectly balanced (each later has its maximum possible number of nodes except the bottom layer) - if some layer is not saturated, then there exists a node in above layer has left/right depth short by at least 2.
+    * A balanced tree is also perfectly balanced (each later has its maximum possible number of nodes except the bottom layer) - if some layer is not saturated, then there exists a node in above layer has left/right depth short by at least 2. (needs proof, but should be correct)
+1. Balancing operation: when we inserting a node or delete a node, the balancing will be changed for all ancestors of this added/deleted node. We check from bottom-up and find the first unbalanced ancestor, do the balancing operation, and stop the bottom-up search. Therefore, the balancing operation satisfies two conditions:
+    * The depth of the subtree of this found ancestor is reduced by 1 after balancing, therefore all further ancestors are re-balanced automatically.
+    * All nodes in the subtree of this found ancestor are balanced after the balancing operation.
