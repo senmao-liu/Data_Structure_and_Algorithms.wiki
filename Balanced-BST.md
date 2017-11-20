@@ -40,7 +40,9 @@ Case-1 Before Balancing             |  Case-1 After Balancing
     * `leftDepth == rightDepth+1` or `leftDepth == rightDepth`: not true, since it is still balanced after rightDepth increased by 1 due to insertion.
 
 * Based on these three conclusions, we can assume that before the insertion (leftDepth, rightDepth, tDepth):
-    * `N20: (k-1, k-1, k)`, `N30: (k, k, k+1)`, `N10: (k, k+1, k+2)`
+    * `N20: (k-1, k-1, k)`
+    * `N30: (k, k, k+1)`
+    * `N10: (k, k+1, k+2)`
     * When `k=0`, the node `N20` does not exist before insertion, its leftDepth/rightDepth is also 0.
 
 1. Rank checking: `N09+ < N10 < N19 < N20 < N21 < N30 < N40+`
