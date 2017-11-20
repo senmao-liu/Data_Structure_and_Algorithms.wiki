@@ -40,7 +40,7 @@ Case-1 Before Balancing             |  Case-1 After Balancing
     * `leftDepth == rightDepth+1` or `leftDepth == rightDepth`: not true, since it is still balanced after rightDepth increased by 1 due to insertion.
 
 * Based on these three conclusions, we can assume that before the insertion (leftDepth, rightDepth, tDepth):
-    * `N20: (k-1, k-1, k)`
+    * `N20: (max(k-1, 0), max(k-1, 0), k)`
     * `N30: (k, k, k+1)`
     * `N10: (k, k+1, k+2)`
     * When `k=0`, the node `N20` does not exist before insertion, its leftDepth/rightDepth is also 0.
@@ -49,4 +49,4 @@ Case-1 Before Balancing             |  Case-1 After Balancing
 1. Balanced and tDepth checking:
     * `N09+`, `N19`, `N21`, `N40+`: off-springs unchanged, therefore tDepths unchanged, balancedness unchanged (balanced).
     * `N30`: leftDepth decreased by 1, rightDepth unchanged. Therefore (leftDepth, rightDepth): (k, k) - before insertion, (k+1, k) - after insertion, (k, k) - after balancing. Balanced after balancing.
-    * `N10`: rightDepth changed to be k-1. LeftDepth unchanged, which is 
+    * `N10`: rightDepth changed to be max(k-1, 0). LeftDepth unchanged, which is k. Therefore still balanced.
