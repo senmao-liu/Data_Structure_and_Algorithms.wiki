@@ -10,3 +10,5 @@ The typical balanced BST is implemented using 2-3 node tree. The idea is awesome
     * T-depth = max(rightDepth, leftDepth) + 1
     * node.leftDepth = T-depth of node.leftChild
     * `node.depth, node.tDepth, node.leftDepth, node.rightDepth`
+1. Balanced: if the difference between node.leftDepth and node.rightDepth is within 1, the node is balanced. If all nodes in a tree are balanced, the tree is balanced.
+    * A balanced tree is not necessarily perfectly balanced (all nodes has both left and right children except the bottom layer).
