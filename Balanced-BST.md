@@ -16,8 +16,7 @@ The typical balanced BST is implemented using 2-3 node tree. The idea is awesome
     * The depth of the subtree of this found ancestor is reduced by 1 after balancing, therefore all further ancestors are re-balanced automatically.
     * All nodes in the subtree of this found ancestor are balanced after the balancing operation.
 
-## Case Study
-1. We can see that the first unbalanced ancestor must not be the parent - the insertion actually insert a leaf. Therefore, its parent can not be that after insertion it changes from balanced to unbalanced.
+## Case Study, insertion - 1 
+1. We can see that the first unbalanced ancestor must not be the parent - the insertion actually insert a leaf.
 
-Case-1:
 <img src="https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/case-1_before_balancing.png" alt="Case-1 Before Balancing" width="300" height="250">
