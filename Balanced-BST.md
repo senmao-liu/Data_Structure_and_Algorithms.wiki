@@ -45,7 +45,7 @@ Case-1 Before Balancing             |  Case-1 After Balancing
     * `N10: (k, k+1, k+2)`
     * When `k=0`, the node `N20` does not exist before insertion, its leftDepth/rightDepth is also 0.
 
-1. Rank checking: `N09+ < N10 < N19 < N20 < N21 < N30 < N40+`
+1. Rank checking: `N09+ < N10 < N19 < N20 < N21 < N30 < N40+`. After balancing, it is still satisfied.
 1. Balanced and tDepth checking:
     * `N09+`, `N19`, `N21`, `N40+`: off-springs unchanged, therefore tDepths unchanged, balancedness unchanged (balanced).
     * `N30`: leftDepth decreased by 1, rightDepth unchanged. Therefore (leftDepth, rightDepth): (k, k) - before insertion, (k+1, k) - after insertion, (k, k) - after balancing. Balanced after balancing.
