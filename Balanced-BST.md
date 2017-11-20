@@ -49,4 +49,4 @@ Case-1 Before Balancing             |  Case-1 After Balancing
 1. Balanced and tDepth checking:
     * `N09+`, `N19`, `N21`, `N40+`: off-springs unchanged, therefore tDepths unchanged, balancedness unchanged (balanced).
     * `N30`: leftDepth decreased by 1, rightDepth unchanged. Therefore (leftDepth, rightDepth): (k, k) - before insertion, (k+1, k) - after insertion, (k, k) - after balancing. Balanced after balancing.
-    * `N20`: 
+    * `N10`: rightDepth increased by 1.
