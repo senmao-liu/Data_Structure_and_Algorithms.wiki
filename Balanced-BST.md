@@ -51,4 +51,4 @@ Case-1 Before Balancing             |  Case-1 After Balancing
     * `N30`: leftDepth decreased by 1, rightDepth unchanged. Therefore (leftDepth, rightDepth): (k, k) - before insertion, (k+1, k) - after insertion, (k, k) - after balancing. Balanced after balancing.
     * `N10`: rightDepth changed to be max(k-1, 0). LeftDepth unchanged, which is k. Therefore still balanced.
     * `N20`: rightDepth changed to be k+1 (tDepth of `N10`). LeftDepth changed to be k+1 (tDepth of `N30`). Therefore still balanced.
-1. Tree depth check: before insertion - 
+1. Tree depth check: before insertion - k+2, since `N10: (k, k+1, K+2)`, after insertion: k+3, since now `N10: (k, k+2, k+3)`, after balancing: k+2, since `N20: (k+1, k+1, k+2)`. therefore we don't need to go up to any further ancestor.
