@@ -31,7 +31,7 @@ Case-1 Before Balancing             |  Case-1 After Balancing
     * `N30.leftDepth == N30.rightDepth-1`: nor true, since `N30.tDepth` won't change after insertion, and can not make `N10` unbalanced.
     * `N30.leftDepth < N30.rightDepth-1`: : not true, since it is already unbalanced before insertion.
 1. Rank checking: `N09+ < N10 < N19 < N20 < N21 < N30 < N40+`
-1. tDepth checking:
-    * `N09+`, `N19`, `N21`, `N40+`: off-springs unchanged, therefore tDepths unchanged.
-    * `N30`: leftDepth decreased by 1, rightDepth unchanged. Therefore (leftDepth, rightDepth): (k, k) - before insertion, (k+1, k) - after insertion, (k, k) - after balancing.
-    * `N`
+1. Balanced and tDepth checking:
+    * `N09+`, `N19`, `N21`, `N40+`: off-springs unchanged, therefore tDepths unchanged, balancedness unchanged (balanced).
+    * `N30`: leftDepth decreased by 1, rightDepth unchanged. Therefore (leftDepth, rightDepth): (k, k) - before insertion, (k+1, k) - after insertion, (k, k) - after balancing. Balanced after balancing.
+    * `N20`: 
