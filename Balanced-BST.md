@@ -64,30 +64,3 @@ Case-1 Before Balancing             |  Case-1 After Balancing
 1. Suppose that the inserted node is under `N20` (could be either under `N20.leftChild`, `N20.rightChild`, or `N20` itself), and after the insertion, `N10` becomes unbalanced (not `N30`, not `N20`).
 1. `N10`, `N30` are node, `N09+`, `N40+`, `N19`, `N21` could be empty, single node, or a subtree. `N20` is a single node after insertion, before insertion it is either a single node or empty.
 1. This assumption is general enough, since `N20` could be empty before insertion. And we know that the first unbalanced ancestor must not be the direct parent.
-
-1. Before the insertion, `N20.leftDepth` is equal to `N20.rightDepth`, due to that:
-    * `leftDepth > rightDepth+1` or `leftDepth < rightDepth-1`: not true, since it is already unbalanced before insertion.
-    * `leftDepth == rightDepth+1` or `leftDepth == rightDepth-1`: not true, since it will be either unbalanced  or tDepth unchanged after insertion. In actual, it is still balanced and its tDepth is increased by 1.
-1. Before the insertion, `N30.leftDepth` is equal to `N30.rightDepth`, due to that:
-    * `leftDepth > rightDepth+1`: not true, since it is already unbalanced before insertion.
-    * `leftDepth == rightDepth+1`: not true, since it will be unbalanced after insertion.
-    * `leftDepth == rightDepth`: true
-    * `leftDepth == rightDepth-1`: nor true, since its tDepth won't change after insertion, and can not make `N10` unbalanced.
-    * `leftDepth < rightDepth-1`: : not true, since it is already unbalanced before insertion.
-1. Before the insertion, `N10.leftDepth` is equal to `N10.rightDepth-1`, due to that:
-    * `leftDepth > rightDepth+1` or `leftDepth < rightDepth-1`: not true, since it is already unbalanced before insertion.
-    * `leftDepth == rightDepth+1` or `leftDepth == rightDepth`: not true, since it is still balanced after rightDepth increased by 1 due to insertion.
-
-* Based on these three conclusions, we can assume that before the insertion (leftDepth, rightDepth, tDepth):
-    * `N20: (max(k-1, 0), max(k-1, 0), k)`
-    * `N30: (k, k, k+1)`
-    * `N10: (k, k+1, k+2)`
-    * When `k=0`, the node `N20` does not exist before insertion, its leftDepth/rightDepth is also 0.
-
-1. Rank checking: `N09+ < N10 < N19 < N20 < N21 < N30 < N40+`. After balancing, it is still satisfied.
-1. Balanced and tDepth checking:
-    * `N09+`, `N19`, `N21`, `N40+`: off-springs unchanged, therefore tDepths unchanged, balancedness unchanged (balanced).
-    * `N30`: leftDepth decreased by 1, rightDepth unchanged. Therefore (leftDepth, rightDepth): (k, k) - before insertion, (k+1, k) - after insertion, (k, k) - after balancing. Balanced after balancing.
-    * `N10`: rightDepth changed to be max(k-1, 0). LeftDepth unchanged, which is k. Therefore still balanced.
-    * `N20`: rightDepth changed to be k+1 (tDepth of `N10`). LeftDepth changed to be k+1 (tDepth of `N30`). Therefore still balanced.
-1. Tree depth check: before insertion - k+2, since `N10: (k, k+1, K+2)`, after insertion: k+3, since now `N10: (k, k+2, k+3)`, after balancing: k+2, since `N20: (k+1, k+1, k+2)`. therefore we don't need to go up to any further ancestor.
