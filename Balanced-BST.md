@@ -33,4 +33,5 @@ Case-1 Before Balancing             |  Case-1 After Balancing
 1. Rank checking: `N09+ < N10 < N19 < N20 < N21 < N30 < N40+`
 1. tDepth checking:
     * `N09+`, `N19`, `N21`, `N40+`: off-springs unchanged, therefore tDepths unchanged.
-    * 
+    * `N30`: leftDepth decreased by 1, rightDepth unchanged. Therefore (leftDepth, rightDepth): (k, k) - before insertion, (k+1, k) - after insertion, (k, k) - after balancing.
+    * `N`
