@@ -68,3 +68,7 @@ Case-1 Before Balancing             |  Case-1 After Balancing
 By checking similar things as before, we could find that this is also a valid balancing operation.
 
 Also, we could see that these two cases already cover all possible cases (inserted node is in left subtree of N10 (root node) can be analyzed mirroredly).
+
+## Case study - deletion
+1. The parent has the other child (say, left child, therefore the deleted node is right child), if after deletion, it is still balanced, then no operation is required. If it becomes unbalanced, then the parent must have leftDepth = 2, then we make the leftChild to be in the parent's place. We are good.
+1. The parent does not have the other child. After deletion, the parent's depth is decreased by 1, it is still balanced, then no operation is required. If it becomes unbalanced, then the parent must have leftDepth = 2, then we make the leftChild to be in the parent's place. We are good.
