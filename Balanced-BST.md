@@ -24,6 +24,7 @@ Case-1 Before Balancing             |  Case-1 After Balancing
 <img src="https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/case-1_before_balancing.png" alt="Case-1 Before Balancing" width="300" height="250">  |  <img src="https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/case-1_after_balancing.png" alt="Case-1 Before Balancing" width="330" height="250">
 
 1. Suppose that the inserted node is under `N20` (could be either under `N20.leftChild`, `N20.rightChild`, or `N20` itself), and after the insertion, `N10` becomes unbalanced (not `N30`, not `N20`).
+1. `N10`, `N30` are node, `N09+`, `N40+`, `N19`, `N21` could be empty, single node, or a subtree. `N20` is a single node after insertion, before insertion it is either a single node or empty.
 1. This assumption is general enough, since `N20` could be empty before insertion. And we know that the first unbalanced ancestor must not be the direct parent.
 
 1. Before the insertion, `N20.leftDepth` is equal to `N20.rightDepth`, due to that:
