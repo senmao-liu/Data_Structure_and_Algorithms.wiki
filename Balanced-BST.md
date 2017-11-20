@@ -21,3 +21,6 @@ The typical balanced BST is implemented using 2-3 node tree. The idea is awesome
 
 Case-1:
 ![](https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/case-1_before_balancing.png =250x250)
+
+
+<img src="https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/case-1_before_balancing.png" alt="Case-1 Before Balancing" width="250" height="250">
