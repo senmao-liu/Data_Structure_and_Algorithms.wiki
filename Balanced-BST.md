@@ -9,3 +9,4 @@ The typical balanced BST is implemented using 2-3 node tree. The idea is awesome
 1. Left/right T-depth (left/right depth for short): the depth of the subtree taking node.leftChild/rightChild as root (this subtree could be null, and the left/right T-depth could be zero).
     * T-depth = max(rightDepth, leftDepth) + 1
     * node.leftDepth = T-depth of node.leftChild
+    * `node.depth, node.tDepth, node.leftDepth, node.rightDepth`
