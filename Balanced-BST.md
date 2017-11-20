@@ -50,4 +50,5 @@ Case-1 Before Balancing             |  Case-1 After Balancing
     * `N09+`, `N19`, `N21`, `N40+`: off-springs unchanged, therefore tDepths unchanged, balancedness unchanged (balanced).
     * `N30`: leftDepth decreased by 1, rightDepth unchanged. Therefore (leftDepth, rightDepth): (k, k) - before insertion, (k+1, k) - after insertion, (k, k) - after balancing. Balanced after balancing.
     * `N10`: rightDepth changed to be max(k-1, 0). LeftDepth unchanged, which is k. Therefore still balanced.
-    * `N20`: rightDepth changed to be k+1 (tDepth of `N10`). LeftDepth changed to be k+1 (tDepth of `N30`).
+    * `N20`: rightDepth changed to be k+1 (tDepth of `N10`). LeftDepth changed to be k+1 (tDepth of `N30`). Therefore still balanced.
+1. Tree depth check: before insertion - 
