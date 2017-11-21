@@ -76,8 +76,10 @@ Suppose one node (say `N10`) becomes unbalanced after a deletion of one of its s
 <img src="https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/deletion_case-2.png" alt="deletion-Case-2" width="230" height="250">
 
 ## Theory Results on this balanced tree
-1. Claim: tree size >= 2^(depth/a) - 1, a = 1.43
+1. Claim: tree size >= 2^(depth/a) - 1, a = 1.44
 1. When depth = 1, RHS <= 1, true.
 1. When depth = 2, RHS <= 2, true.
 Suppose for depth <= k-1 is true. Then for a tree with depth = k, its leftDepth, rightDepth are equal or has a difference one (since it is balanced). W.l.g, we assume its leftDepth is k-1, rightDepth is k-2. The its size = leftSize+rightSize+1 >= 2^(depth-1)/a + 2^(depth-2)/a -1 = 2^(depth/a) * (2^(-1/a) + 2^(-2/a)) - 1 = 2^(depth/a)-1
 1. Solving this equation, we get that $a = 1/log2((\sqrt{5}+1)/2)$ = 1.44.
+
+Therefore, comparing with perfect tree, the balanced tree we defined has depth about 1.44 times of it. The operation time is also 1.44 times of it.
