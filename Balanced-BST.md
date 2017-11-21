@@ -73,6 +73,6 @@ Also, we could see that these two cases already cover all possible cases (insert
 1. Suppose one node (say N10) becomes unbalanced after a deletion of one of its sub-node, and N10 is the first unbalanced ancestor of the deleted node. Without loss of generality, suppose the deleted node is in N10's left subtree. Delete, then unbalance, must be that (leftDepth, rightDepth) for N10 previously: (k, k+1), after: (k-1, k+1), therefore k>=1, therefore N10 must have rightChild, and N10.rightChild must have child.
     * Suppose N10.rightChild has left child, then we can see a similar condition as in case-1 of insertion, then we can do a similar operation.
     * Suppose N10.rightChild does not have leftChild, then N10.rightChild must have a rightChild to make N10.rightDepth k+1. We note that N10.rightChild has leftDepth = 0, and it is balanced, therefore N10.rightChild.rightDepth = 1, i.e. the picture below:
-<img src="https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/deletion_case-2.png" alt="deletion-Case-2" width="300" height="250">
+<img src="https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/deletion_case-2.png" alt="deletion-Case-2" width="230" height="250">
 
 An easy operation could be done to make it balanced.
