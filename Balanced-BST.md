@@ -70,6 +70,9 @@ By checking similar things as before, we could find that this is also a valid ba
 Also, we could see that these two cases already cover all possible cases (inserted node is in left subtree of N10 (root node) can be analyzed mirroredly).
 
 ## Case study - deletion
-1. The parent has the other child (say, left child, therefore the deleted node is right child), if after deletion, it is still balanced, then no operation is required. If it becomes unbalanced, then the parent must have leftDepth = 2, then we make the leftChild to be in the parent's place. We are good.
-1. The parent does not have the other child. After deletion, the parent's depth is decreased by 1, it is still balanced, then no operation is required. If it becomes unbalanced, then the parent must have leftDepth = 2, then we make the leftChild to be in the parent's place. We are good.
-1. If after deletion, we can see a similar condition as in case-1 of insertion, then do a similar operation. If we can not find `N20`, it must be the previous case. (Needs proof)
+1. Suppose one node (say N10) becomes unbalanced after a deletion of one of its sub-node, and N10 is the first unbalanced ancestor of the deleted node. Without loss of generality, suppose the deleted node is in N10's left subtree. Delete, then unbalance, must be that (leftDepth, rightDepth) for N10 previously: (k, k+1), after: (k-1, k+1), therefore k>=1, therefore N10 must have rightChild, and N10.rightChild must have child.
+    * Suppose N10.rightChild has left child, then we can see a similar condition as in case-1 of insertion, then we can do a similar operation.
+    * Suppose N10.rightChild does not have leftChild, then N10.rightChild must have a rightChild to make N10.rightDepth k+1. We note that N10.rightChild has leftDepth = 0, and it is balanced, therefore N10.rightChild.rightDepth = 1, i.e. the picture below:
+<img src="https://github.com/senmao-liu/Data_Structure_and_Algorithms/blob/master/deletion_case-2.png" alt="deletion-Case-2" width="300" height="250">
+
+An easy operation could be done to make it balanced.
