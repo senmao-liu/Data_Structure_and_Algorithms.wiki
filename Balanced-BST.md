@@ -11,7 +11,7 @@ The typical balanced BST is implemented using 2-3 node tree. The idea is awesome
     * node.leftDepth = T-depth of node.leftChild
     * `node.depth, node.tDepth, node.leftDepth, node.rightDepth`
 1. Balanced: if the difference between node.leftDepth and node.rightDepth is within 1, the node is balanced. If all nodes in a tree are balanced, the tree is balanced.
-    * A balanced tree is also perfectly balanced (each later has its maximum possible number of nodes except the bottom layer) - if some layer is not saturated, then there exists a node in above layer has left/right depth short by at least 2. (needs proof, but should be correct)
+    * A balanced tree is not necessarily a perfectly balanced (each later has its maximum possible number of nodes except the bottom layer).
 1. Balancing operation: when we inserting a node or delete a node, the balancing will be changed for all ancestors of this added/deleted node. We check from bottom-up and find the first unbalanced ancestor, do the balancing operation, and stop the bottom-up search. Therefore, the balancing operation satisfies two conditions:
     * The depth of the subtree of this found ancestor is reduced by 1 after balancing, therefore all further ancestors are re-balanced automatically.
     * All nodes in the subtree of this found ancestor are balanced after the balancing operation.
@@ -72,3 +72,4 @@ Also, we could see that these two cases already cover all possible cases (insert
 ## Case study - deletion
 1. The parent has the other child (say, left child, therefore the deleted node is right child), if after deletion, it is still balanced, then no operation is required. If it becomes unbalanced, then the parent must have leftDepth = 2, then we make the leftChild to be in the parent's place. We are good.
 1. The parent does not have the other child. After deletion, the parent's depth is decreased by 1, it is still balanced, then no operation is required. If it becomes unbalanced, then the parent must have leftDepth = 2, then we make the leftChild to be in the parent's place. We are good.
+1. If after deletion, we can see a similar condition as in case-1 of insertion, then do a similar operation. If we can not find `N20`, it must be the previous case. (Needs proof)
