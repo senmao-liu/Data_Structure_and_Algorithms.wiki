@@ -12,3 +12,5 @@ For a directed graph without ring,
 1. Define level-0 vertices are vertices that has zero indegree.
 1. Define level-n vertices are vertices that depends on level-x vertices, x <= (n-1) and there is at least one level-(n-1) vertices.
 ## Topological rank construction for directed no-ring graph
+1. Given indegree information, we could know all level-0 vertices using a loop.
+1. Within each loop, do breadth first search without marking, when a vertex is visited, set its level to be the level of pointing-from vertex plus one. If a vertex is visited twice or more, take the maximum as its level. Finally, take maximum of levels derived using different level-0 vertices.
