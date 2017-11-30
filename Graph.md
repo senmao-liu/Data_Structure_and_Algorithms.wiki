@@ -21,3 +21,4 @@ For a directed graph without ring,
 ## General order of a directed graph (acyclic or cyclic)
 1. If a vertex has no outdegree or all pointTo vertices have been marked, then it is last level.
 1. Given a vertex, do depth first search (using marked system), if a node is the last one, then append it in post order.
+1. 这一点上，breadth first的确做不到。
