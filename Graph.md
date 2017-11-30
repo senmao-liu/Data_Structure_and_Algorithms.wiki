@@ -22,3 +22,5 @@ For a directed graph without ring,
 1. If a vertex has no outdegree or all pointTo vertices have been marked, then it is last level.
 1. Given a vertex, do depth first search (using marked system), if a node is the last one, then append it in post order.
 1. 这一点上，breadth first的确做不到。
+1. 用DFS做sort的缺点是，其实最后的结果不能保证是先level-0，然后level-1，然后...。比如一个3层的full BST，用DFS会先push底层左侧的两个vertex，然后push中层左侧的vertex（因为此时它的adjacency已经全部都被marked），然后才是底层右侧的两个vertex，然后是中层右侧，然后是root。
+1. 用DFS的优点是，它可以无视环。
