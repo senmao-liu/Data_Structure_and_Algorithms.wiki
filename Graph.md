@@ -7,6 +7,7 @@
 1. 对directed graph来说，环意味着一个vertex可以走回到自己，所以可以有两个甚至单个vertex组成的环。一个无环的有向图，不管是深度优先还是广度优先，都会在有限步以内走到尽头。所以，这里我们不设置marked这个变量。
 1. 每当一个vertex被pop出来，其counter就会加一，如果其counter超过了其indegree，那么就意味着graph有环。但是循着此时的edgeTo却不一定能recover出来一个完整的环，因为这次的counter++有可能是通过正常渠道实现的——环提前把quota用完了，然后环下一次周期还没来，这时候正常渠道来了。
 1. 关于从哪个vertex开始search：首先把indegree为0的vertices全部search一遍。中间加上marked（marked不用于search）。如果num_marked < V，则返回有环。当然中间的搜索如果已经显示有环，那么直接返回有环。
+1. Java对class definition有cycle detection，但是只是返回哪个vertex参与了cycle，并没有给出cycle path。从这个角度说，我们也只需要给出一个vertex就行了。
 ## Definition of topology rank for directed no-ring graph
 For a directed graph without ring,
 1. Define level-0 vertices are vertices that has zero indegree.
