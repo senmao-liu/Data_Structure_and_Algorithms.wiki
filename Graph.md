@@ -5,7 +5,7 @@
 
 ## Ring detection for directed graph
 1. 对directed graph来说，环意味着一个vertex可以走回到自己，所以可以有两个甚至单个vertex组成的环。一个无环的有向图，不管是深度优先还是广度优先，都会在有限步以内走到尽头。所以，这里我们不设置marked这个变量。
-1. 每当一个vertex被pop出来，其counter就会加一，如果其counter超过了其indegree，那么就意味着graph有环。然后循着edgeTo就能recover出来一个完整的环，因为这次的counter++一定是通过环实现的（因为已经超过了indegree）。
+1. 每当一个vertex被pop出来，其counter就会加一，如果其counter超过了其indegree，那么就意味着graph有环。但是循着此时的edgeTo却不一定能recover出来一个完整的环，因为这次的counter++有可能是通过正常渠道实现的——环提前把quota用完了，然后环下一次周期还没来，这时候正常渠道来了。
 
 ## Definition of topology rank for directed no-ring graph
 
