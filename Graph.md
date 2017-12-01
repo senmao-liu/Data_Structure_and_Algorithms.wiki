@@ -3,9 +3,10 @@
 1. 对undirected graph来说，如果到达一个点有两条路，那么就一定有环。但是如果之前是通过vertex1把vertex2放进了queue里面，vertex2计算adjacency的时候就不能再计算vertex1，因为这两个点不构成环。所以，最后实现的方式是：一个vertex只有在被pop出来的时候才被标记为marked，同时counter++。如果有vertex的counter等于2，则立即返回，同时记住这次counter++对应的predecessor（这个predecessor意味着到达这个vertex的第二条path，跟之前的path合力就能recover出来一个完整的环）。
 1. 所以在recover环的时候，两条路同时走，append path1, appendleft path2，然后两个path继续往上游找（通过记录的predecessor），直到出现共同的vertex，环就完成了。
 1. The other idea which is used in Kraskal's algorithm for minimum spanning tree is that, we use dynamic connection in the same time, when two vertices from a new edge are already connected, we know adding this edge must create a cycle, with these two vertices involved -- we wont be able to find the whole cyclic path.
+
 ## Ring detection for directed graph
-1. 对directed graph来说，环意味着一个vertex可以走回到自己，所以可以有两个甚至单个vertex组成的环。一个无环的有向图，不管是深度优先还是广度优先，都会在有限步以内走到尽头。所以，这里我们不设置marked这个变量。
-1. 每当一个vertex被pop出来，其counter就会加一，如果其counter超过了其indegree，那么就意味着graph有环。但是循着此时的edgeTo却不一定能recover出来一个完整的环，因为这次的counter++有可能是通过正常渠道实现的——环提前把quota用完了，然后环下一次周期还没来，这时候正常渠道来了。
+1. 对directed graph来说，环意味着一个vertex可以走回到自己，所以可以存在由两个甚至单个vertex组成的环。一个无环的有向图，不管是深度优先还是广度优先，都会在有限步以内走到尽头。所以，这里我们不设置marked这个变量。
+1. 每当一个vertex被pop出来，其counter就会加一，如果其counter超过了其indegree，那么就意味着graph有环。但是循着此时的predecessor却不一定能recover出来一个完整的环，因为这次的counter++有可能是通过正常渠道实现的——环提前把quota用完了，然后环下一次周期还没来，这时候正常渠道来了。
 1. 关于从哪个vertex开始search：首先把indegree为0的vertices全部search一遍。中间加上marked（marked不用于search）。如果num_marked < V，则返回有环。当然中间的搜索如果已经显示有环，那么直接返回有环。
 1. Java对class definition有cycle detection，但是只是返回哪个vertex参与了cycle，并没有给出cycle path。从这个角度说，我们也只需要给出一个vertex就行了。
 
