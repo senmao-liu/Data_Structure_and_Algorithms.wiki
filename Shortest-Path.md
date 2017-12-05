@@ -1,6 +1,6 @@
 ## Dijkstra's algorithm
 1. Theorem: consistency on optimal path. If the optimal path for vertex `v` takes `t` as its predecessor, then the optimal path for `v` = optimal path for `t` + `t-to-v`. This also defines "predecessor".
-1. Based on this fact, optimal paths for all points from point `0` can be represented as an optimal-distance tree.
+1. Based on this fact, optimal paths for all points from a root vertex can be represented as an optimal-distance tree.
 1. Dijkstra's algorithm: (1) Each time we add a vertex in the tree, we update distance for all of its adjacent vertices that is not in the tree. (2) We pick the vertex having minimum current distance among all vertices not in the tree.
 1. Definition of outer-layer (actually 1-outer-layer) of the optimal distance tree: any vertex (not in the tree) that has at least one edge pointing to this vertex and pointing from one vertex in the tree. For any vertex, in order to connect to the tree, you have to: either directly connects to the tree if the vertex is in outer-layer, or connects via an outer-layer vertex.
 1. From Dijkstra' algorithm we could see that each time we add one vertex to the tree, we update distance for all vertices that this vertex points to (not in the tree), therefore we always have distance for every vertex in outer-layer.
