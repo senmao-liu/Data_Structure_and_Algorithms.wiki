@@ -10,3 +10,7 @@
 11. Directly connects to the tree (say, its predecessor `t` is in the tree).
 12. Indirectly connects to the tree via another outer-layer vertex `s` (and further predecessor `r` in the tree). In this case, given the consistency on optimal path theorem, the optimal path for `s` must be directly connect to the tree via `r`. Therefore, (1) the current distance value for `t` is already updated since it is updated when we add `r`; (2) the current distance of `t` is smaller than the distance of `v`. Contradiction with the fact that `v` has the smallest current distance.
 1. Therefore: the optimal path of `v` is directly connected to the tree, and its current distance is optimal, we are good to add it into the tree and go on for updating and adding...
+
+Remark-1: 抽象地说，有一批点，它们有真实值和表象值，真实值不超过表象值。这批点也分对错，对的点真实值等于表象值。对任何一个点t，都存在对应的一个点（可以是自己）s，这个对应点s是真实的，并且其表象值（也是真实值）小于t的表象值。那么，结论是：表象值最小的那个点一定是对的点。
+
+Remark-2: Dijkstra's algorithm picks points with `n`-th closest distance at `n`-th time. This is because all point without finite distance (not in tree, not in outer-layer) must have optimal path passing outer-layer, and tree, thus has larger distance. And we pick the one with minimum distance among all outer-layer points, it must be closest one in the rest.
