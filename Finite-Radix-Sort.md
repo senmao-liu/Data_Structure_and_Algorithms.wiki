@@ -1,0 +1,1 @@
+radix: 基数，distinct value set。这一章涉及的sorting algorithm都是有限基数的情形（而且是practically finite），either value set or char set。value set is also string set, char set is also single digit value set or single element value set。
