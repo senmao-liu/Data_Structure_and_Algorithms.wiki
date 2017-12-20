@@ -1,3 +1,9 @@
+## Problem statement:
+1. Given a sequence of numbers (e.g., `[1, 2, 3, 5, 4, 6]`) find its longest increasing subsequence.
+1. The definition of **subarray** is a consecutive piece of the original array.
+1. The definition of **subsequence** is a subset (no need to be consecutive) of the original array keeping original order (i.e., you can not swap two elements and form a new subsequence).
+1. The answer for `[1, 2, 3, 5, 4, 6]` should be `[1, 2, 3, 4, 6]` with length 5.
+
 ## Problem analysis:
 1. What can be safely dropped? If there are two increasing subsequences: `(1, 2)` and `(0, 4)`, then the later one can be safely dropped, because any longer subsequence taking `(0, 4)` as beginning part is OK to take `(1, 2)` as beginning part. Since we start the stepwise solution from the beginning, we don't need to consider the case of taking `(0, 4)` as end part or middle part.
 1. How to do implementation to drop `(0, 4)`? For each length `l`, we record the minimum ending value of all subsequences having length `l` (of course, a better way is to record the location of this minimum ending value).
