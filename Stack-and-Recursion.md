@@ -45,4 +45,6 @@ def func(n):
     func(n-1)
     # ... other code
 ```
-1. 先想清楚你通过递归究竟建起了怎样的一个结构，怎样的一个stack，然后再去想在这个结构下如何嵌入你想要的东西。比如说以Binary Search Tree的Least Common Ancestor问题为例，它建起的结构实际上是BST的DFT（深度优先遍历）。对一个node来说，如果派出去的两只分队（对`node.left`和`node.right`进行的递归调用）加上自己本身的值的判断返回两个True，则立刻给`self.solution`赋上值，同时在函数递归调用之前和之后都写上`if self.solution: return 0`。
+1. 先想清楚你通过递归究竟建起了怎样的一个结构，怎样的一个stack，然后再去想在这个结构下如何嵌入你想要的东西。比如说以Binary Search Tree的Least Common Ancestor问题为例，它建起的结构实际上是BST的DFT（深度优先遍历）。对一个node来说，如果派出去的两只分队（对`node.left`和`node.right`进行的递归调用）加上自己本身的值的判断返回两个True，则立刻给`self.solution`赋上值，同时在函数递归调用之前和之后都写上`if self.solution then return 0`。
+1. 递归中后面的调用怎么影响到前面的调用？前面调用的出栈晚于后面调用的出栈，所以，利用全局变量（对python来说就是`self`家族的变量），在函数体的递归调用部分之后加上判断语句。
+1. 递归中后面的调用怎么影响到后面的调用？后面调用的进栈晚于前面调用的进栈，所以，同样利用全局变量，然后在函数体的递归调用部分之前加上判断语句。
