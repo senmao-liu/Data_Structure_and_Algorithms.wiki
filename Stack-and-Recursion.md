@@ -44,6 +44,5 @@ print(sum(F_c))
 def func(n):
     func(n-1)
     # ... other code
-```
-   那么它根本就无法停下来。
+```，那么它根本就无法停下来。
 1. 先想清楚
