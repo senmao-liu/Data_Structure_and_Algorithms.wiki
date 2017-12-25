@@ -1,13 +1,3 @@
-
-## Stack
-implementation: linked list, resizing arrays
-
-stack applications:
-* Parsing in a complier, expression
-* Undo in a WordProcessor/TextEditor
-* Back button in web-browser/directory-view
-* Function call in operating system or in compiler
-
 ## Shell-sort
 Explanation: for insertion sort, sometimes one element needs to move left for, say 7, steps (each step a length-1 move). Suppose we perform a 5-sort, then 2-sort, and then 1-sort, then probably this element first make a length-5 move, then make 2 length-1 moves, and because the length-5 move is only one moving step, therefore shell-sort is more efficient than insertion sort.
 
@@ -84,33 +74,3 @@ Quicksort use case:
 4. Merge sort merges two arrays by location, therefore we could achieve exactly $nlog(n)$ as complexity. As a comparison, quick sort (bi-partition sort) bi-partitions an array by a specific value, and this value can not be guaranteed to be the median, therefore its complexity is by-expectation $nlog(n)$, and selecting a middle value is extremely import - the original version of the algorithm suggests a shuffling before the sorts, and the improved version of the algorithm suggests a quick-sampling (e.g., middle number of 3 middle numbers) to better approximate the median.
 5. Both merge sort (we can call it bi-merge sort) and quick sort (bi-partition sort) can be extend to high-order cases. For merge sort, we can merge $K$ ($K \ge 2$) arrays (we can prove that it is still linear time). For quick sort, we can use a quick sampling to find the $K$-partition values (quantiles), then $K$-partition an array (needs extra storage spaces).
 6. In small array size cases (no more than 10 or 16), use insertion sort.
-
-## On recursion and non-recursion
-Function call is actually a stack structure, recursion, therefore, is a way of calling functions using stack. Therefore, for any recursion algorithm, we could implement a non-recursion version using stack control.
-
-Take Fibonacci calculation as example, recursion code:
-```python
-def F_c(n):
-    if n >= 2:
-        return F_c(n-1) + F_c(n-2)
-    else:
-        return 1
-```
-We could see that the actual function call stack would read the number `n`, if it is greater than 2, then insert `n-1` and `n-2` to the stack. The calculation is finished when the stack is empty. Here is the stack version:
-```python
-F = []
-n = 10
-F.append(n)
-
-F_c = []
-while F:
-    a = F.pop()
-    print(a)
-    print(type(a))
-    if a >= 2:
-        F.append(a-1)
-        F.append(a-2)
-    else:
-        F_c.append(1)
-print(sum(F_c))
-```
